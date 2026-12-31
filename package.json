@@ -1,0 +1,115 @@
+{
+  "name": "local-md-convert",
+  "version": "0.3.1",
+  "description": "dsh-go 本地插件：把工作区里的 Markdown 转成排版好的 PDF / Word，并支持站内预览。",
+  "license": "MIT",
+  "author": "peace356",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peace356/dsh-go-md-convert.git"
+  },
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "md 转档",
+      "en": "md converter"
+    },
+    "icon": "pdf",
+    "wants": [],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "convert",
+          "label": {
+            "zh": "md 转档",
+            "en": "md tools"
+          },
+          "icon": "pdf"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "panel",
+          "label": {
+            "zh": "md转档",
+            "en": "md tools"
+          },
+          "icon": "pdf",
+          "panel": "mdconvert"
+        }
+      ],
+      "panels": [
+        {
+          "id": "mdconvert",
+          "title": {
+            "zh": "md 转 PDF/Word",
+            "en": "md → PDF/Word"
+          },
+          "icon": "pdf",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "pdfview",
+          "title": {
+            "zh": "PDF 预览",
+            "en": "PDF preview"
+          },
+          "icon": "pdf",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "docxview",
+          "title": {
+            "zh": "Word 预览",
+            "en": "Word preview"
+          },
+          "icon": "document",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "share",
+          "title": {
+            "zh": "分享",
+            "en": "Share"
+          },
+          "icon": "share",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ],
+      "message.actions": [
+        {
+          "id": "copyLinkMenu",
+          "label": {
+            "zh": "复制 md 链接",
+            "en": "Copy md link"
+          },
+          "icon": "link"
+        }
+      ]
+    },
+    "assets": "assets"
+  }
+}
